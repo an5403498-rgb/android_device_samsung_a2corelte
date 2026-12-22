@@ -19,7 +19,7 @@ jobs:
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
           repo init -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
-          repo sync -c --depth=1 --no-tags --no-clone-bundle -j$(nproc)
+          repo sync -c --no-tags --no-clone-bundle -j$(nproc)
 
       - name: Masukkan Pohon Perangkat
         run: |
@@ -45,12 +45,14 @@ jobs:
 
       - name: Upload ke GitHub Releases
         uses: softprops/action-gh-release@v1
+        if: success()
         with:
           tag_name: v1.0
           name: "PBRP untuk Samsung A2 Core - Percobaan 1"
           files: ${{ steps.copyimg.outputs.file }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
 
 
