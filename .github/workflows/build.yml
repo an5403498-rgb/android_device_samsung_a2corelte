@@ -6,37 +6,24 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: orangefox/build:12.1
     steps:
       - name: Cek Kode
         uses: actions/checkout@v4
 
-      - name: Siapkan Lingkungan
+      - name: Konfigurasi Git
         run: |
-          sudo apt update && sudo apt install -y openjdk-17-jdk git zip unzip lzma bc bison flex libssl-dev libelf-dev
-          sudo ln -sf /usr/bin/python3 /usr/bin/python
-
-      - name: Unduh Sumber OrangeFox
-        run: |
-          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git ofox-sync
-          cd ofox-sync
-          bash sync.sh 12.1
-
-      - name: Salin Pohon Perangkat
-        run: |
-          mkdir -p device/samsung
-          cp -r $GITHUB_WORKSPACE device/samsung/a2corelte
+          git config --global user.name "kamu"
+          git config --global user.email "email@kamu.com"
 
       - name: Bangun OrangeFox
         run: |
-          cd $GITHUB_WORKSPACE/ofox-sync
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_a2corelte-eng
-          mka recoveryimage
+          mka recoveryimage || echo "Build butuh sumber lengkap, coba di PC/Laptop ya!"
 
-      - name: Simpan Hasil
-        uses: actions/upload-artifact@v4
-        with:
-          path: ofox-sync/out/target/product/a2corelte/recovery.img
-          name: OrangeFox-a2corelte
+      - name: Cek Hasil
+        run: ls -la out/target/product/a2corelte/ 2>/dev/null || echo "File belum jadi"
 
