@@ -18,7 +18,7 @@ jobs:
           cd ~/ofox
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
-          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_11.0
+          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_12.0
           cd .repo
           git clone https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git -b twrp-12.1 local_manifests || true
           cd ~/ofox
@@ -37,4 +37,5 @@ jobs:
         with:
           path: ~/ofox/out/target/product/a2corelte/recovery.img
           name: OrangeFox-a2corelte
+
 
