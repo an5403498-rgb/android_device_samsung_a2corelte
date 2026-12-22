@@ -1,4 +1,4 @@
-name: Bangun PBRP A2 Core
+name: Bangun PBRP/TWRP A2 Core
 
 on:
   workflow_dispatch:
@@ -12,26 +12,21 @@ jobs:
 
       - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y openjdk-17-jdk git zip unzip lzma
+          sudo apt update && sudo apt install -y openjdk-17-jdk git zip unzip lzma bc bison flex libssl-dev libelf-dev
 
-      - name: Unduh Pohon Perangkat
+      - name: Siapkan Link Simbolik
         run: |
-          git clone --depth=1 https://github.com/Exynos7870-Revived-Beta/android_device_samsung_a2corelte.git device/samsung/a2corelte
+          sudo ln -s /usr/bin/python3 /usr/bin/python
 
-      - name: Unduh Sumber PBRP
+      - name: Bangun Recovery
         run: |
-          git clone --depth=1 https://github.com/PitchBlackRecoveryProject/android_bootable_recovery.git -b pbrp-12.1 recovery
-          git clone --depth=1 https://github.com/PitchBlackRecoveryProject/vendor_pbrp.git -b pbrp-12.1 vendor/pbrp || true
-
-      - name: Bangun PBRP
-        run: |
-          cd $GITHUB_WORKSPACE
           export ALLOW_MISSING_DEPENDENCIES=true
-          cd device/samsung/a2corelte
-          bash recovery/build.sh a2corelte
+          source build/envsetup.sh
+          lunch twrp_a2corelte-eng
+          mka recoveryimage
 
       - name: Simpan Hasil
         uses: actions/upload-artifact@v4
         with:
           path: out/target/product/a2corelte/recovery.img
-          name: PBRP-a2corelte
+          name: Recovery-a2corelte
