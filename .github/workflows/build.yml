@@ -18,7 +18,7 @@ jobs:
           cd ~/pbrp
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
-          repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
+          repo init -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
           repo sync -c --depth=1 --no-tags --no-clone-bundle -j$(nproc)
 
       - name: Masukkan Pohon Perangkat
@@ -51,6 +51,7 @@ jobs:
           files: ${{ steps.copyimg.outputs.file }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
 
 
