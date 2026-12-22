@@ -6,24 +6,34 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: orangefox/build:12.1
     steps:
-      - name: Cek Kode
-        uses: actions/checkout@v4
-
-      - name: Konfigurasi Git
+      - name: Siapkan Lingkungan
         run: |
-          git config --global user.name "kamu"
-          git config --global user.email "email@kamu.com"
+          sudo apt update && sudo apt install -y git repo bc bison flex libssl-dev libelf-dev openjdk-17-jdk
+          sudo ln -sf /usr/bin/python3 /usr/bin/python
+
+      - name: Inisialisasi Sumber OrangeFox
+        run: |
+          mkdir -p ~/ofox
+          cd ~/ofox
+          git config --global user.name "an5403498-rgb"
+          git config --global user.email "an5403498-rgb@github.com"
+          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b fox_12.1
+          cd .repo
+          git clone https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git -b twrp-12.1 local_manifests
+          cd ~/ofox
+          repo sync -j4 --force-sync --no-clone-bundle
 
       - name: Bangun OrangeFox
         run: |
+          cd ~/ofox
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_a2corelte-eng
-          mka recoveryimage || echo "Build butuh sumber lengkap, coba di PC/Laptop ya!"
+          mka recoveryimage
 
-      - name: Cek Hasil
-        run: ls -la out/target/product/a2corelte/ 2>/dev/null || echo "File belum jadi"
-
+      - name: Simpan Hasil
+        uses: actions/upload-artifact@v4
+        with:
+          path: ~/ofox/out/target/product/a2corelte/recovery.img
+          name: OrangeFox-a2corelte
