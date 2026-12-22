@@ -37,6 +37,11 @@ jobs:
           if [ -f "Android.mk" ]; then echo "✅ Android.mk ketemu"; fi
           if [ -f "twrp_a2corelte.mk" ]; then echo "✅ twrp_a2corelte.mk ketemu"; fi
 
+      - name: Download submodules
+        run: |
+          git submodule init
+          git submodule update --recursive
+      
       - name: Coba Bangun Langsung nganggo Make
         run: |
           cd ~/ofox/device/samsung/a2corelte
