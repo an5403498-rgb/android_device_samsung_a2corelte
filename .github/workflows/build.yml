@@ -1,4 +1,4 @@
-name: Bangun PBRP A2 Core
+name: Bangun OrangeFox A2 Core
 
 on:
   workflow_dispatch:
@@ -7,33 +7,36 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Cek Kode
+        uses: actions/checkout@v4
+
       - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y openjdk-17-jdk git repo zip unzip lzma bc bison flex libssl-dev libelf-dev
+          sudo apt update && sudo apt install -y openjdk-17-jdk git zip unzip lzma bc bison flex libssl-dev libelf-dev
           sudo ln -sf /usr/bin/python3 /usr/bin/python
 
-      - name: Inisialisasi PBRP Manifest
+      - name: Unduh Sumber OrangeFox
         run: |
-          mkdir -p ~/pbrp && cd ~/pbrp
-          git config --global user.name "kamu"
-          git config --global user.email "email@kamu.com"
-          repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest.git -b pbrp-12.1 || true
-          cd .repo/manifests
-          git clone https://github.com/Exynos7870-Revived-Beta/android_device_samsung_a2corelte.git -b pbrp-12.1 local_manifests || true
-          cd ~/pbrp
-          repo sync -j4 --force-sync --no-clone-bundle
+          git clone --depth=1 https://gitlab.com/OrangeFox/sync.git ofox-sync
+          cd ofox-sync
+          bash sync.sh 12.1
 
-      - name: Bangun PBRP
+      - name: Salin Pohon Perangkat
         run: |
-          cd ~/pbrp
+          mkdir -p device/samsung
+          cp -r $GITHUB_WORKSPACE device/samsung/a2corelte
+
+      - name: Bangun OrangeFox
+        run: |
+          cd $GITHUB_WORKSPACE/ofox-sync
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch pbrp_a2corelte-eng || lunch twrp_a2corelte-eng
+          lunch twrp_a2corelte-eng
           mka recoveryimage
 
       - name: Simpan Hasil
         uses: actions/upload-artifact@v4
         with:
-          path: ~/pbrp/out/target/product/a2corelte/recovery.img
-          name: PBRP-a2corelte
+          path: ofox-sync/out/target/product/a2corelte/recovery.img
+          name: OrangeFox-a2corelte
 
