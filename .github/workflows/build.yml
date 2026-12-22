@@ -19,7 +19,7 @@ jobs:
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
           repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
-          repo sync -j$(nproc) || echo "⚠️ repo sync mungkin gagal karena ukuran yang sangat besar"
+          repo sync -c --depth=1 --no-tags --no-clone-bundle -j$(nproc)
 
       - name: Masukkan Pohon Perangkat
         run: |
@@ -27,35 +27,31 @@ jobs:
           mkdir -p device/samsung
           git clone --depth=1 -b twrp-12.1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
 
-      - name: Cek File
-        run: |
-          cd ~/pbrp
-          ls -la device/samsung/a2corelte/
-
       - name: Bangun PBRP
         run: |
           cd ~/pbrp
           export ALLOW_MISSING_DEPENDENCIES=true
-          source build/envsetup.sh 2>/dev/null || true
+          source build/envsetup.sh
           lunch twrp_a2corelte-eng
-          mka recoveryimage || echo "⚠️ Proses bangun mungkin gagal"
+          mka recoveryimage
 
-      - name: Siapkan untuk Rilis
-        id: prep
+      - name: Cari & Salin recovery.img
+        id: copyimg
         run: |
-          TAG=v1.0
-          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          cd ~/pbrp
+          IMG=$(find out -name "recovery.img" | head -n 1)
+          cp $IMG ./PBRP_A2_Core.img
+          echo "file=./PBRP_A2_Core.img" >> $GITHUB_OUTPUT
 
       - name: Upload ke GitHub Releases
         uses: softprops/action-gh-release@v1
-        if: always()
         with:
-          tag_name: ${{ steps.prep.outputs.tag }}
-          name: "PBRP A2 Core Percobaan 1"
-          files: |
-            out/target/product/a2corelte/recovery.img
+          tag_name: v1.0
+          name: "PBRP untuk Samsung A2 Core - Percobaan 1"
+          files: ${{ steps.copyimg.outputs.file }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 
 
 
