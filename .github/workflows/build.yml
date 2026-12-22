@@ -1,33 +1,35 @@
-nama: Bangun PBRP A2 Core
-ada:
-   workflow_dispatch:
- tugas:
-   bangun:
-     berjalan-pada: ubuntu-latest
-     langkah-langkah:
-       - nama: Siapkan Lingkungan
-         menjalankan: |
-           sudo apt update && sudo apt install -y openjdk-17-jdk git repo zip unzip lzma
-       
-       - nama: Inisialisasi Repo
-         menjalankan: |
-           mkdir -p ~/pbrp && cd ~/pbrp
-           repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest.git -b pbrp-12.1
-       
-       - nama: Unduh Pohon Perangkat
-         menjalankan: |
-           cd ~/pbrp
-           git clone --depth=1 https://github.com/Exynos7870-Revived-Beta/android_device_samsung_a2corelte.git device/samsung/a2corelte
-       
-       - nama: Bangun PBRP
-         menjalankan: |
-           cd ~/pbrp
-           source build/envsetup.sh
-           lunch pbrp_a2corelte-eng || lunch twrp_a2corelte-eng
-           mka recoveryimage
-       
-       - nama: Simpan Hasil
-         menggunakan: actions/upload-artifact@v4
-         dengan:
-           jalur: ~/pbrp/out/target/product/a2corelte/recovery.img
-           nama: PBRP-a2corelte
+name: Bangun PBRP A2 Core
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Siapkan Lingkungan
+        run: |
+          sudo apt update && sudo apt install -y openjdk-17-jdk git repo zip unzip lzma
+
+      - name: Inisialisasi Repo
+        run: |
+          mkdir -p ~/pbrp && cd ~/pbrp
+          repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest.git -b pbrp-12.1
+
+      - name: Unduh Pohon Perangkat
+        run: |
+          cd ~/pbrp
+          git clone --depth=1 https://github.com/Exynos7870-Revived-Beta/android_device_samsung_a2corelte.git device/samsung/a2corelte
+
+      - name: Bangun PBRP
+        run: |
+          cd ~/pbrp
+          source build/envsetup.sh
+          lunch pbrp_a2corelte-eng || lunch twrp_a2corelte-eng
+          mka recoveryimage
+
+      - name: Simpan Hasil
+        uses: actions/upload-artifact@v4
+        with:
+          path: ~/pbrp/out/target/product/a2corelte/recovery.img
+          name: PBRP-a2corelte
