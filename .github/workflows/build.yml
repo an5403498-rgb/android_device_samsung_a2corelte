@@ -9,26 +9,36 @@ jobs:
     steps:
       - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y git repo bc bison flex libssl-dev libelf-dev openjdk-17-jdk
+          sudo apt update && sudo apt install -y git bc bison flex libssl-dev libelf-dev openjdk-17-jdk zip unzip
           sudo ln -sf /usr/bin/python3 /usr/bin/python
 
-      - name: Inisialisasi Sumber OrangeFox
+      - name: Siapkan Folder Kerja
         run: |
           mkdir -p ~/ofox
           cd ~/ofox
-          git config --global user.name "an5403498-rgb"
-          git config --global user.email "an5403498-rgb@github.com"
-          repo init --depth=1 -u https://gitlab.com/OrangeFox/Manifest.git -b master
-          cd .repo
-          git clone https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git -b twrp-12.1 local_manifests || true
+
+      - name: Unduh Sumber OrangeFox Recovery
+        run: |
           cd ~/ofox
-          repo sync -j1 --force-sync --no-clone-bundle
+          git clone --depth=1 -b fox_12.1 https://github.com/TestDT-org/rec_bootable_recovery.git bootable/recovery
+
+      - name: Unduh Pohon Perangkat
+        run: |
+          cd ~/ofox
+          mkdir -p device/samsung
+          git clone --depth=1 -b twrp-12.1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
+
+      - name: Cek File
+        run: |
+          cd ~/ofox
+          ls -la bootable/recovery/
+          ls -la device/samsung/a2corelte/
 
       - name: Bangun OrangeFox
         run: |
           cd ~/ofox
           export ALLOW_MISSING_DEPENDENCIES=true
-          source build/envsetup.sh
+          source device/samsung/a2corelte/vendorsetup.sh
           lunch twrp_a2corelte-eng
           mka recoveryimage
 
