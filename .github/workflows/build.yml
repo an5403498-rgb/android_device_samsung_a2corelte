@@ -1,4 +1,4 @@
-name: Bangun OrangeFox A2 Core
+name: Bangun PBRP A2 Core
 
 on:
   workflow_dispatch:
@@ -7,60 +7,55 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Siapkan Lingkungan Lengkap
+      - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y git bc bison flex libssl-dev libelf-dev openjdk-17-jdk zip unzip python3 python-is-python3 make gcc g++ zip tar xz-utils
+          sudo apt update && sudo apt install -y git repo bc bison flex libssl-dev libelf-dev openjdk-17-jdk zip unzip python3 python-is-python3
           sudo ln -sf /usr/bin/python3 /usr/bin/python
 
-      - name: Siapkan Struktur Folder
+      - name: Inisialisasi Sumber PBRP
         run: |
-          mkdir -p ~/ofox
-          cd ~/ofox
-          mkdir -p build
-          mkdir -p out/target/product/a2corelte
+          mkdir -p ~/pbrp
+          cd ~/pbrp
+          git config --global user.name "an5403498-rgb"
+          git config --global user.email "an5403498-rgb@github.com"
+          repo init --depth=1 -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
+          repo sync -j$(nproc) || echo "⚠️ repo sync mungkin gagal karena ukuran yang sangat besar"
 
-      - name: Unduh Sumber OrangeFox Recovery
+      - name: Masukkan Pohon Perangkat
         run: |
-          cd ~/ofox
-          git clone --depth=1 -b fox_12.1 https://github.com/TestDT-org/rec_bootable_recovery.git bootable/recovery
-
-      - name: Unduh Pohon Perangkat
-        run: |
-          cd ~/ofox
+          cd ~/pbrp
           mkdir -p device/samsung
           git clone --depth=1 -b twrp-12.1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
 
-      - name: Cek Apa Ana Makefile
+      - name: Cek File
         run: |
-          cd ~/ofox/device/samsung/a2corelte
-          ls -la
-          if [ -f "Android.mk" ]; then echo "✅ Android.mk ketemu"; fi
-          if [ -f "twrp_a2corelte.mk" ]; then echo "✅ twrp_a2corelte.mk ketemu"; fi
+          cd ~/pbrp
+          ls -la device/samsung/a2corelte/
 
-      - name: Download submodules
+      - name: Bangun PBRP
         run: |
-          git submodule init
-          git submodule update --recursive
-      
-      - name: Coba Bangun Langsung nganggo Make
-        run: |
-          cd ~/ofox/device/samsung/a2corelte
-          if [ -f "Android.mk" ]; then
-            echo "Nyoba mbangun langsung..."
-            make -j$(nproc) recovery.img 2>&1 || echo "Make gagal, butuh file tambahan"
-          else
-            echo "Ora ana Makefile lengkap — butuh lingkungan Android sumber lengkap"
-          fi
+          cd ~/pbrp
+          export ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh 2>/dev/null || true
+          lunch twrp_a2corelte-eng
+          mka recoveryimage || echo "⚠️ Proses bangun mungkin gagal"
 
-      - name: Hasil Akhir
+      - name: Siapkan untuk Rilis
+        id: prep
         run: |
-          echo "=== Ringkesan ==="
-          echo "Pohon piranti: ✅ Wis siap"
-          echo "Sumber Recovery: ✅ Wis siap"
-          echo "Lingkungan mbangun: ⚠️ Ora lengkap (butuh sumber Android)"
-          echo ""
-          echo "Kesimpulan: File kabeh wis siap, mung butuh komputer utawa server sing duwe sumber Android lengkap kanggo mbangun."
-          echo "Njaluk tulung kanca/pengembang sing wis duwe lingkungan mbangun bakal luwih cepet!"
+          TAG=v1.0
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Upload ke GitHub Releases
+        uses: softprops/action-gh-release@v1
+        if: always()
+        with:
+          tag_name: ${{ steps.prep.outputs.tag }}
+          name: "PBRP A2 Core Percobaan 1"
+          files: |
+            out/target/product/a2corelte/recovery.img
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
 
 
