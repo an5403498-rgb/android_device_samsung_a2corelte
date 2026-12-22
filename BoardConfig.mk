@@ -136,3 +136,19 @@ TW_EXCLUDE_TWRPAPP := true
 TW_EXCLUDE_PYTHON := true
 TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_NTFS_3G := false
+
+# === Kompresi Maksimal ===
+BOARD_RAMDISK_USE_LZMA := true
+LZMA_COMPRESSION_LEVEL := -9
+PB_USE_LZMA_RAMDISK := true
+
+# === Buang yang tidak perlu ===
+PB_DISABLE_THEME := true
+PB_DISABLE_ANIMATION := true
+PB_DISABLE_EXTRA_LANGUAGES := true
+TW_EXTRA_LANGUAGES := false
+TW_DEFAULT_LANGUAGE := en
+
+# === Batasi ukuran ===
+BOARD_RECOVERY_RAMDISK_COMPRESSION_LIMIT := 13
+
