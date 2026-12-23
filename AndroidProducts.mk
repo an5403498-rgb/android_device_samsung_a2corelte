@@ -16,7 +16,8 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/twrp_a2corelte.mk
+    $(LOCAL_DIR)/twrp_a2corelte.mk \
+    $(LOCAL_DIR)/pb_a2corelte.mk
 
 COMMON_LUNCH_CHOICES := \
     twrp_a2corelte-eng
