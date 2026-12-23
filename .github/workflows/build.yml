@@ -28,7 +28,7 @@ jobs:
         run: |
           cd ~/ofox
           mkdir -p device/samsung
-          git clone --depth=1 -b twrp-9.0 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
+          git clone --depth=1 -b twrp-8.1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
 
       - name: Bangun OrangeFox
         run: |
