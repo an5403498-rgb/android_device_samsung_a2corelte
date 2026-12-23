@@ -31,28 +31,6 @@ jobs:
         run: |
           cd ~/pbrp
           export ALLOW_MISSING_DEPENDENCIES=true
-          
-          # === KECILKAN RAMDISK ===
-          echo "Menghapus file yang tidak perlu..."
-          
-          # Masuk ke folder sumber recovery
-          cd bootable/recovery
-          
-          # 1. Hapus bahasa selain Inggris & Indonesia
-          rm -rf gui/locale/!(en|id)*
-          
-          # 2. Hapus folder tema
-          rm -rf gui/themes
-          
-          # 3. Hapus file dokumen besar
-          rm -f README* CHANGELOG* LICENSE* AUTHORS
-          
-          # Kembali ke folder utama
-          cd ../../
-          
-          echo "Selesai membersihkan, mulai membangun..."
-          # === SELESAI MEMBERSIHKAN ===
-          
           source build/envsetup.sh
           lunch twrp_a2corelte-eng
           mka recoveryimage
