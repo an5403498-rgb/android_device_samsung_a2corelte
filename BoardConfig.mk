@@ -137,12 +137,7 @@ TW_EXCLUDE_PYTHON := true
 TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_NTFS_3G := false
 
-# Ukuran partisi recovery
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 14680064
 
-# Kecilkan ukuran SHRP
-SHRP_DISABLE_THEME := false
-TW_EXTRA_LANGUAGES := false
 
 
 
