@@ -1,4 +1,4 @@
-name: Bangun PBRP A2 Core
+name: Bangun SHRP A2 Core
 
 on:
   workflow_dispatch:
@@ -9,28 +9,28 @@ jobs:
     steps:
       - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y git repo bc bison flex libssl-dev libelf-dev openjdk-17-jdk zip unzip python3 python-is-python3
+          sudo apt update && sudo apt install -y git bc bison flex libssl-dev libelf-dev zip unzip python3
           sudo ln -sf /usr/bin/python3 /usr/bin/python
 
-      - name: Inisialisasi Sumber PBRP
+      - name: Inisialisasi Sumber SHRP
         run: |
-          mkdir -p ~/pbrp
-          cd ~/pbrp
+          mkdir -p ~/shrp && cd ~/shrp
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
-          repo init -u https://github.com/PitchBlackRecoveryProject/manifest_pb.git -b android-12.1
-          repo sync -c --no-tags --no-clone-bundle -j$(nproc)
+          repo init -u https://github.com/SHRP-Packages/shrp_manifest.git -b shrp-12.1
+          repo sync -c --no-tags --no-clone-bundle -j2
 
       - name: Masukkan Pohon Perangkat
         run: |
-          cd ~/pbrp
+          cd ~/shrp
           mkdir -p device/samsung
           git clone --depth=1 -b twrp-12.1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
 
-      - name: Bangun PBRP
+      - name: Bangun SHRP
         run: |
-          cd ~/pbrp
+          cd ~/shrp
           export ALLOW_MISSING_DEPENDENCIES=true
+          export SHRP_DEVICE_CODENAME=a2corelte
           source build/envsetup.sh
           lunch twrp_a2corelte-eng
           mka recoveryimage
@@ -38,17 +38,17 @@ jobs:
       - name: Cari & Salin recovery.img
         id: copyimg
         run: |
-          cd ~/pbrp
+          cd ~/shrp
           IMG=$(find out -name "recovery.img" | head -n 1)
-          cp $IMG ./PBRP_A2_Core.img
-          echo "file=./PBRP_A2_Core.img" >> $GITHUB_OUTPUT
+          cp $IMG ./SHRP_A2_Core.img
+          echo "file=./SHRP_A2_Core.img" >> $GITHUB_OUTPUT
 
       - name: Upload ke GitHub Releases
         uses: softprops/action-gh-release@v1
         if: success()
         with:
           tag_name: v1.0
-          name: "PBRP untuk Samsung A2 Core - Percobaan 1"
+          name: "SHRP untuk Samsung A2 Core - Versi 1.0"
           files: ${{ steps.copyimg.outputs.file }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
