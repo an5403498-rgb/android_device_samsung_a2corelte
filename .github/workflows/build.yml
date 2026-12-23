@@ -1,4 +1,4 @@
-name: Build OrangeFox A2 Core (TWRP-12.1)
+name: Build PBRP A2 Core
 
 on:
   workflow_dispatch:
@@ -16,33 +16,34 @@ jobs:
           chmod a+x ~/.local/bin/repo
           echo "PATH=$HOME/.local/bin:$PATH" >> $GITHUB_ENV
 
-      - name: Inisialisasi Sumber TWRP
+      - name: Inisialisasi Manifest PBRP
         run: |
-          mkdir -p ~/ofox && cd ~/ofox
+          mkdir -p ~/pbrp && cd ~/pbrp
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
-          repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_omni.git -b twrp-12.1 --no-repo-verify
+          repo init -u https://github.com/PitchBlackRecoveryProject/manifest_pb -b android-12.1 --no-repo-verify
           repo sync -c --no-tags --no-clone-bundle --no-repo-verify -j2
 
-      - name: Masukkan Device Tree Kamu
+      - name: Masukkan Device Tree
         run: |
-          cd ~/ofox
+          cd ~/pbrp
           mkdir -p device/samsung
           git clone --depth=1 https://github.com/an5403498-rgb/android_device_samsung_a2corelte.git device/samsung/a2corelte
 
-      - name: Bangun OrangeFox
+      - name: Bangun PBRP
         run: |
-          cd ~/ofox
+          cd ~/pbrp
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch twrp_a2corelte-eng
-          mka recoveryimage
+          lunch pb_a2corelte-eng
+          mka pbrp
 
       - name: Upload Hasil Build
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: OrangeFox-A2Core
-          path: out/target/product/a2corelte/recovery.img
+          name: PBRP-A2Core
+          path: out/target/product/a2corelte/*.img
+
 
 
 
