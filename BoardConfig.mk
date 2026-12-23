@@ -138,6 +138,10 @@ TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_NTFS_3G := false
 TW_EXTRA_LANGUAGES := false
 
+# OrangeFox
+OF_MAINTAINER := an5403498-rgb
+OF_DEVICE_NAME := Samsung Galaxy A2 Core
+OF_DEVICE_CODENAME := a2corelte
 
 
 
