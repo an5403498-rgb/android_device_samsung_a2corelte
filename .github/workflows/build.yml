@@ -9,8 +9,13 @@ jobs:
     steps:
       - name: Siapkan Lingkungan
         run: |
-          sudo apt update && sudo apt install -y git bc bison flex libssl-dev libelf-dev zip unzip python3
+          sudo apt update && sudo apt install -y git bc bison flex libssl-dev libelf-dev zip unzip python3 curl
           sudo ln -sf /usr/bin/python3 /usr/bin/python
+          # Pasang repo
+          mkdir -p ~/.local/bin
+          curl https://storage.googleapis.com/git-repo-downloads/repo > ~/.local/bin/repo
+          chmod a+x ~/.local/bin/repo
+          echo "PATH=$HOME/.local/bin:$PATH" >> $GITHUB_ENV
 
       - name: Inisialisasi Sumber SHRP
         run: |
