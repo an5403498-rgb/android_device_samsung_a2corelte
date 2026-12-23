@@ -22,7 +22,7 @@ jobs:
           mkdir -p ~/shrp && cd ~/shrp
           git config --global user.name "an5403498-rgb"
           git config --global user.email "an5403498-rgb@github.com"
-          repo init -u https://github.com/SHRP/manifest.git -b twrp-12.1 --no-repo-verify
+          repo init -u https://github.com/SHRP/manifest.git -b v3_11.0 --no-repo-verify
           repo sync -c --no-tags --no-clone-bundle --no-repo-verify -j2
 
       - name: Masukkan Pohon Perangkat
