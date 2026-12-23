@@ -29,7 +29,7 @@ PRODUCT_HOST_PACKAGES += dtbhtoolExynos
 
 # Device identifier. This must come after all inclusions
 PRODUCT_DEVICE := a2corelte
-PRODUCT_NAME := twrp_a2corelte
+PRODUCT_NAME := pb_a2corelte
 PRODUCT_BRAND := samsung
 PRODUCT_MODEL := Samsung Galaxy A2 Core
 PRODUCT_MANUFACTURER := samsung
