@@ -143,6 +143,8 @@ OF_MAINTAINER := an5403498-rgb
 OF_DEVICE_NAME := Samsung Galaxy A2 Core
 OF_DEVICE_CODENAME := a2corelte
 
-
-
-
+# Kernel
+TARGET_KERNEL_SOURCE := FAISAL-AHAMED-1/android_kernel_samsung_a2corelte
+TARGET_KERNEL_CONFIG := exynos7870-a2corelte_defconfig
+KERNEL_TOOLCHAIN := $(ANDROID_TOOLCHAIN_PREFIX)
+TARGET_KERNEL_ARCH := arm64
