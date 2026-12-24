@@ -138,10 +138,10 @@ TW_INCLUDE_FUSE_NTFS := false
 TW_INCLUDE_NTFS_3G := false
 TW_EXTRA_LANGUAGES := false
 
-# Kernel
+#Kernel
 TARGET_PREBUILT_KERNEL := device/samsung/a2corelte/kernel
 BOARD_KERNEL_IMAGE_NAME := kernel
 BOARD_KERNEL_SEPARATED_DTBO := false
-BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
 TARGET_PREBUILT_DTB := device/samsung/a2corelte/dtb.img
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
